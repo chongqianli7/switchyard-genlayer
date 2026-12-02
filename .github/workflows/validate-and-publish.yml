@@ -28,13 +28,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Resolve dependency overrides into the lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - uses: actions/upload-artifact@v4
-        with:
-          name: switchyard-lockfile-review-${{ github.run_id }}
-          path: package-lock.json
-          if-no-files-found: error
       - run: npm ci
       - name: Report full and production dependency advisories
         shell: bash
@@ -90,8 +83,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Resolve dependency overrides into the lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5

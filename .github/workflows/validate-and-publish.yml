@@ -29,6 +29,37 @@ jobs:
         with:
           python-version: "3.12"
       - run: npm ci
+      - name: Report full and production dependency advisories
+        shell: bash
+        run: |
+          npm audit --json > "$RUNNER_TEMP/npm-audit-full.json" || true
+          npm audit --omit=dev --json > "$RUNNER_TEMP/npm-audit-production.json" || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          for (const [label, path] of [
+            ['full', process.env.RUNNER_TEMP + '/npm-audit-full.json'],
+            ['production', process.env.RUNNER_TEMP + '/npm-audit-production.json']
+          ]) {
+            try {
+              const report = JSON.parse(readFileSync(path, 'utf8'));
+              console.log(label + ' totals:', JSON.stringify(report.metadata?.vulnerabilities ?? {}));
+              for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+                console.log(label + ' finding:', JSON.stringify({
+                  name,
+                  severity: item.severity,
+                  range: item.range,
+                  isDirect: item.isDirect,
+                  via: item.via,
+                  effects: item.effects,
+                  nodes: item.nodes,
+                  fixAvailable: item.fixAvailable
+                }));
+              }
+            } catch (error) {
+              console.log(label + ' audit report unavailable:', String(error));
+            }
+          }
+          NODE
       - run: npm test
       - run: npm run build
       - name: Verify existing Studionet state and receipts (read-only)

@@ -2,7 +2,7 @@
 
 Switchyard lets support operations teams test a candidate routing playbook against their active revision before switching it on. GenLayer validators independently classify synthetic support tickets. The contract records both routes and prevents a candidate from downgrading an incident during the shadow evaluation.
 
-[Open the routing desk](https://chongqianli7.github.io/switchyard-genlayer/) · [Stable Studionet contract](https://explorer-studio.genlayer.com/address/0xBf1c899429903C188467Cd9Ac59053fE810e990f) · [Milestone evidence](evidence/SHADOW.md)
+[Open the routing desk](https://chongqianli7.github.io/switchyard-genlayer/) · [Stable Studionet contract](https://explorer-studio.genlayer.com/address/0xBf1c899429903C188467Cd9Ac59053fE810e990f) · [Milestone evidence](evidence/SHADOW.md) · [V2 release checks](evidence/release-checks-v2.json)
 
 ## From benchmark to dispatch
 
@@ -26,6 +26,6 @@ npm run verify:readback
 GENVM_VERSION=v0.2.16 uvx --from genvm-linter==0.11.0 -- genvm-lint check contracts/switchyard.py
 ```
 
-`npm run verify:readback` rechecks the v2 deployment source, finalized receipts, exact transaction calls, expected rejection reasons and finalized contract state without submitting transactions. `npm run verify:baseline` rechecks the preserved v1 records and uses the same local audit output path.
+`npm run verify:readback` rechecks the v2 deployment source, unique finalized receipts, majority consensus, accepted decisions, validator ballots, exact transaction calls, expected rejection reasons and finalized contract state without submitting transactions. `npm run verify:baseline` rechecks the preserved v1 records and uses the same local audit output path.
 
 The reviewed milestone starts from [accepted baseline ade5c28](https://github.com/chongqianli7/switchyard-genlayer/commit/ade5c28cb3ccf286b54f0050783e5dc84db7d0df). [Original evidence](evidence/README.md), including its receipt limitation, remains available. To replay the v2 scenario intentionally, use `node scripts/shadow-demo.mjs <unused-evidence-path>`. That command funds disposable test wallets, deploys a fresh contract and sends testnet transactions.

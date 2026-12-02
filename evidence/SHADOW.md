@@ -2,7 +2,7 @@
 
 [Accepted baseline](https://github.com/chongqianli7/switchyard-genlayer/commit/ade5c28cb3ccf286b54f0050783e5dc84db7d0df) · [New contract](https://explorer-studio.genlayer.com/address/0xBf1c899429903C188467Cd9Ac59053fE810e990f) · [Deployment transaction](https://explorer-studio.genlayer.com/transactions/0xdc61416f698b750b76bd17cbda62380d9dcbf6324ad64eb2094cb8d58ca6342c)
 
-The scenario uses synthetic support tickets and two independent disposable signers on Stable Studionet, chain 61999. Reproduce the checks with `npm run verify:readback` and the [official lint command and output](genvm-lint-v2.txt). The verifier compares the repository source bytes to Studionet RPC.
+The scenario uses synthetic support tickets and two independent disposable signers on Stable Studionet, chain 61999. Reproduce the checks with `npm run verify:readback` and the [official lint command and output](genvm-lint-v2.txt). The verifier compares repository source bytes with the deployed source returned by Studionet RPC. It checks unique transaction hashes, finality, majority agreement, accepted consensus decisions, actual ballot counts, execution outcomes and finalized contract state. An idle validator contributes neither an agreement nor a disagreement, and its local execution result does not determine the transaction result. See the [V2 release checks](release-checks-v2.json) for the per-transaction audit and browser coverage.
 
 | Trial | Final status | Effect on dispatch |
 | --- | --- | --- |

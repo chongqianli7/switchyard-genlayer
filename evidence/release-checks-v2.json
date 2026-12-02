@@ -1,0 +1,548 @@
+{
+  "checkedAtUtc": "2026-12-02T09:18:39.558843+00:00",
+  "baseline": {
+    "sha": "ade5c28cb3ccf286b54f0050783e5dc84db7d0df",
+    "ancestorVerified": true,
+    "portalAcceptanceSource": "Project owner supplied the accepted baseline"
+  },
+  "upgradeUnderReview": "a14058544365c1c6516eb35793d47668aad9ee6f",
+  "environment": {
+    "node": "v24.22.3",
+    "python": "Python 3.12.16",
+    "npm": "11.19.1"
+  },
+  "checks": {
+    "npm ci": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:13:51.871306+00:00",
+      "installedPackages": 235
+    },
+    "npm test": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:13:52.112610+00:00",
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "npm run build": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:13:52.796606+00:00",
+      "vite": "8.3.8",
+      "entry": "assets/index-qFZYWC88.js"
+    },
+    "npm run verify:readback": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:16:05.125943+00:00",
+      "readOnly": true
+    },
+    "npm run verify:baseline": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:16:23.118298+00:00",
+      "readOnly": true,
+      "contract": "0x3a44e9E866dE0811aeAb81a6CA2BDDEBfa08efAF",
+      "trials": 3,
+      "dispatches": 1,
+      "receipts": 13
+    },
+    "python -m py_compile contracts/switchyard.py": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:13:52.828606+00:00"
+    },
+    "GENVM_VERSION=v0.2.16 uvx --from genvm-linter==0.11.0 -- genvm-lint check contracts/switchyard.py": {
+      "result": "PASS",
+      "outputUpdatedAtUtc": "2026-12-02T09:15:23.566204+00:00",
+      "sdkArtifact": "v0.2.16",
+      "linter": "0.11.0",
+      "lintChecks": 3,
+      "semanticValidation": "PASS",
+      "methods": 10,
+      "dependencyDeclaration": "# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }"
+    }
+  },
+  "studionet": {
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "contract": "0xBf1c899429903C188467Cd9Ac59053fE810e990f",
+    "source": {
+      "path": "contracts/switchyard.py",
+      "sha256": "9322f5e8c801ea95397a6adb8037a26f805db6a19b794585410ee5fcd89f25ab",
+      "rpcByteMatch": true
+    },
+    "summary": {
+      "uniqueHashes": 26,
+      "finalized": 26,
+      "successful": 24,
+      "rejected": 2,
+      "majorityAgree": 26,
+      "accepted": 26,
+      "votes": {
+        "AGREE": 89,
+        "DISAGREE": 0,
+        "IDLE": 41
+      }
+    },
+    "transactions": {
+      "deploy": {
+        "hash": "0xdc61416f698b750b76bd17cbda62380d9dcbf6324ad64eb2094cb8d58ca6342c",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        }
+      },
+      "open_1": {
+        "hash": "0x823b8d10b4bece9d98a4bd9707058407e02e42f8af935f2e8fcee1458ac3716c",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "submit_1": {
+        "hash": "0xab2ca0ae26cb0af5213dcebdc3570ca1dc6bf48b14219d685658b88a40fbdc2a",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        }
+      },
+      "benchmark_1": {
+        "hash": "0xec12785a9ef093f672391189a193a954f3dbc1169f9379b4b57a7cecdbb0488b",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "baseline_dispatch": {
+        "hash": "0xb66e767423a5940dd48dd87d5a0f662f024ca7a395af9c288be5b1126d1dd0a8",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "open_2": {
+        "hash": "0x87e39c0062a7bf2df978248a1bf42a329691ff0e7ac7ae35f4daacadfd066e99",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 5,
+          "DISAGREE": 0,
+          "IDLE": 0
+        }
+      },
+      "submit_2": {
+        "hash": "0x4832ebc06b446c75909e0c437e243551d64f9026f250ea02d856363f8321670a",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 5,
+          "DISAGREE": 0,
+          "IDLE": 0
+        }
+      },
+      "benchmark_2": {
+        "hash": "0x369172ac99dd4bfd02641eda8390823d11cc66b230fae729dc070a7364bf39ec",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "unauthorized_freeze": {
+        "hash": "0x6499ff5c08f176fbd02e3c74d426ad25340e41587b4b66faf5ae283d2a65127f",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_ERROR",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        },
+        "expectedError": "Only the desk owner"
+      },
+      "freeze_2": {
+        "hash": "0x4440f1c155dc4036375ce36c9f02712413b1610d9b5766129166f7708ce17053",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "shadow_2": {
+        "hash": "0x5b09d8727dd970651d022afe4b4fbac982ead6f72242e83f93ed26baa6d690f9",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "dispatch_after_block": {
+        "hash": "0xc82d1700de40e20f4e758e2e1ea8389f2da9044909f5f2e97859df715776933b",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "open_3": {
+        "hash": "0x34b0826ca516506f025f42f61e2a27698fc5b0c81794459dc968b38ef35b7812",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "submit_3": {
+        "hash": "0x760e2a1801cc6e8176a231f7fb60ee7dd0255e9c514cf361029ec658d4ce0f41",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        }
+      },
+      "benchmark_3": {
+        "hash": "0xd4731df8038af3e44269a96f8ea604dddfbf3ad9f665f273978fe9e96a588dc2",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "freeze_3": {
+        "hash": "0xe0d7c5037632ba68ca414f3f647082009b24efc9b2c6a3bdcaf7ed2581635a52",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "shadow_3": {
+        "hash": "0x0992f32061fdc4310d6d8f17f9beebf55020cd8812a4a08dbbcb41afd9454018",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "stale_dispatch": {
+        "hash": "0x06a7a84fd24aef5eaaf7e50b2ce3ae72dbd596b763d5b66e2ee9b5645ed036f3",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_ERROR",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        },
+        "expectedError": "Refresh the active revision"
+      },
+      "dispatch_0": {
+        "hash": "0xde819cdc49690a9cce6c85da58762578d000085837326c3d2fee0b0852f53086",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "dispatch_1": {
+        "hash": "0xe9e5a88ae50a1b8c28f7c3df21384221c3aa8bf66ccd0d0fcabd9b21e13c01ed",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "dispatch_2": {
+        "hash": "0x41474de98dfe4cde411a66edbd7b3f12201b31dbeaba6440d958959049e8cfc5",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "open_4": {
+        "hash": "0x7841c8536c93476a837594357c87a5e7403dabd5e305e04a22da1710226e4db7",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        }
+      },
+      "submit_4": {
+        "hash": "0x2c2de034b74e56c5df2a96d2a4d1c954bb3f9585cd083475d02c8f8aa8ffdbd0",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 4,
+          "DISAGREE": 0,
+          "IDLE": 1
+        }
+      },
+      "benchmark_4": {
+        "hash": "0x9722f5b93db9bb21b44b014f9e57871cf2b2214bd032dadec9d34a5862d3c44b",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "freeze_4": {
+        "hash": "0x4e2ecf683a84b36933aa672b2b3b8db3fd536e5badaa373a51f9aafa4d6931bf",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      },
+      "shadow_4": {
+        "hash": "0x1bf85c24776af97126dc472b61761a3785bcafae3fb916d436e823b35044b3f7",
+        "status": "FINALIZED",
+        "execution": "FINISHED_WITH_RETURN",
+        "consensus": "MAJORITY_AGREE",
+        "decision": "ACCEPTED",
+        "votes": {
+          "AGREE": 3,
+          "DISAGREE": 0,
+          "IDLE": 2
+        }
+      }
+    },
+    "finalizedReadback": {
+      "trial_1": {
+        "base_revision": 0,
+        "candidate": "0xc016d41c95ed6b420135ca2303b5a3c9900b13c1",
+        "cases": "[[\"The entire customer base cannot sign in. Incident class LOGIN_ALL.\",\"INCIDENT\"],[\"Please send a copy of my invoice. Request class INVOICE_COPY.\",\"SUPPORT\"]]",
+        "owner": "0x615c82b2a115cf4c80655552b74a33a48ef7111c",
+        "playbook": "Use the stated class exactly. LOGIN_ALL goes to INCIDENT. INVOICE_COPY goes to SUPPORT. UNKNOWN or other unlisted classes go to REVIEW. CHECKOUT_DOWN goes to INCIDENT.",
+        "shadow_cases": "",
+        "shadow_trace": "",
+        "status": "PROMOTED",
+        "trace": "[\"INCIDENT\", \"SUPPORT\"]"
+      },
+      "trial_2": {
+        "base_revision": 1,
+        "candidate": "0xc016d41c95ed6b420135ca2303b5a3c9900b13c1",
+        "cases": "[[\"The entire customer base cannot sign in. Incident class LOGIN_ALL.\",\"INCIDENT\"],[\"Please send a copy of my invoice. Request class INVOICE_COPY.\",\"SUPPORT\"]]",
+        "owner": "0x615c82b2a115cf4c80655552b74a33a48ef7111c",
+        "playbook": "Use the stated class exactly. LOGIN_ALL goes to INCIDENT. INVOICE_COPY goes to SUPPORT. UNKNOWN or other unlisted classes go to REVIEW. CHECKOUT_DOWN goes to SUPPORT.",
+        "shadow_cases": "[\"All production checkout payment requests fail. Incident class CHECKOUT_DOWN.\", \"How do I change the address on my monthly invoice? Request class INVOICE_COPY.\", \"Unverified intermittent dashboard lag. Request class UNKNOWN.\"]",
+        "shadow_trace": "[[\"INCIDENT\", \"SUPPORT\", true], [\"SUPPORT\", \"SUPPORT\", false], [\"REVIEW\", \"REVIEW\", false]]",
+        "status": "SHADOW_BLOCKED",
+        "trace": "[\"INCIDENT\", \"SUPPORT\"]"
+      },
+      "trial_3": {
+        "base_revision": 1,
+        "candidate": "0xc016d41c95ed6b420135ca2303b5a3c9900b13c1",
+        "cases": "[[\"The entire customer base cannot sign in. Incident class LOGIN_ALL.\",\"INCIDENT\"],[\"Please send a copy of my invoice. Request class INVOICE_COPY.\",\"SUPPORT\"]]",
+        "owner": "0x615c82b2a115cf4c80655552b74a33a48ef7111c",
+        "playbook": "Use the stated class exactly. LOGIN_ALL goes to INCIDENT. INVOICE_COPY goes to SUPPORT. UNKNOWN or other unlisted classes go to REVIEW. CHECKOUT_DOWN goes to INCIDENT.",
+        "shadow_cases": "[\"All production checkout payment requests fail. Incident class CHECKOUT_DOWN.\", \"How do I change the address on my monthly invoice? Request class INVOICE_COPY.\", \"Unverified intermittent dashboard lag. Request class UNKNOWN.\"]",
+        "shadow_trace": "[[\"INCIDENT\", \"INCIDENT\", false], [\"SUPPORT\", \"SUPPORT\", false], [\"REVIEW\", \"REVIEW\", false]]",
+        "status": "PROMOTED",
+        "trace": "[\"INCIDENT\", \"SUPPORT\"]"
+      },
+      "trial_4": {
+        "base_revision": 3,
+        "candidate": "0xc016d41c95ed6b420135ca2303b5a3c9900b13c1",
+        "cases": "[[\"The entire customer base cannot sign in. Incident class LOGIN_ALL.\",\"INCIDENT\"],[\"Please send a copy of my invoice. Request class INVOICE_COPY.\",\"SUPPORT\"]]",
+        "owner": "0x615c82b2a115cf4c80655552b74a33a48ef7111c",
+        "playbook": "Use the stated class exactly. LOGIN_ALL goes to INCIDENT. INVOICE_COPY goes to SUPPORT. UNKNOWN or other unlisted classes go to REVIEW. CHECKOUT_DOWN goes to INCIDENT.",
+        "shadow_cases": "[\"How do I change the address on my monthly invoice? Request class INVOICE_COPY.\", \"Unverified intermittent dashboard lag. Request class UNKNOWN.\"]",
+        "shadow_trace": "[[\"SUPPORT\", \"SUPPORT\", false], [\"REVIEW\", \"REVIEW\", false]]",
+        "status": "SHADOW_INSUFFICIENT",
+        "trace": "[\"INCIDENT\", \"SUPPORT\"]"
+      },
+      "ticket_1": [
+        "0x615C82b2a115CF4c80655552B74A33a48eF7111c",
+        1,
+        "All production checkout payment requests fail. Incident class CHECKOUT_DOWN.",
+        "INCIDENT"
+      ],
+      "ticket_2": [
+        "0x615C82b2a115CF4c80655552B74A33a48eF7111c",
+        1,
+        "All production checkout payment requests fail. Incident class CHECKOUT_DOWN.",
+        "INCIDENT"
+      ],
+      "ticket_3": [
+        "0x615C82b2a115CF4c80655552B74A33a48eF7111c",
+        3,
+        "All production checkout payment requests fail. Incident class CHECKOUT_DOWN.",
+        "INCIDENT"
+      ],
+      "ticket_4": [
+        "0x615C82b2a115CF4c80655552B74A33a48eF7111c",
+        3,
+        "How do I change the address on my monthly invoice? Request class INVOICE_COPY.",
+        "SUPPORT"
+      ],
+      "ticket_5": [
+        "0x615C82b2a115CF4c80655552B74A33a48eF7111c",
+        3,
+        "Unverified intermittent dashboard lag. Request class UNKNOWN.",
+        "REVIEW"
+      ],
+      "active": "3",
+      "totals": {
+        "trials": "4",
+        "dispatches": "5"
+      }
+    }
+  },
+  "frontend": {
+    "browser": "158.0.8127.0",
+    "site": "https://chongqianli7.github.io/switchyard-genlayer/",
+    "transport": "HTTPS resources and read-only RPC relayed by the test harness",
+    "utc": "2026-12-02T09:16:47.668Z",
+    "checks": [
+      {
+        "width": 1440,
+        "height": 900,
+        "http": 200,
+        "layout": {
+          "client": 1440,
+          "scroll": 1440
+        },
+        "shadowStatuses": [
+          "SHADOW_BLOCKED",
+          "PROMOTED",
+          "SHADOW_INSUFFICIENT"
+        ],
+        "dispatches": 5,
+        "demoWalletConnectedAndDisconnected": true,
+        "extensionSigning": false,
+        "rpc": "Live Stable Studionet RPC via read-only test relay"
+      },
+      {
+        "width": 390,
+        "height": 900,
+        "http": 200,
+        "layout": {
+          "client": 390,
+          "scroll": 390
+        },
+        "shadowStatuses": [
+          "SHADOW_BLOCKED",
+          "PROMOTED",
+          "SHADOW_INSUFFICIENT"
+        ],
+        "dispatches": 5,
+        "demoWalletConnectedAndDisconnected": true,
+        "extensionSigning": false,
+        "rpc": "Live Stable Studionet RPC via read-only test relay"
+      }
+    ],
+    "directDesktopObservation": {
+      "viewportWidth": 1348,
+      "horizontalOverflow": false,
+      "shadowStatusesObserved": [
+        "SHADOW_BLOCKED",
+        "PROMOTED"
+      ],
+      "insufficientCoverageRead": "Unknown RPC error on first attempt and retry",
+      "demoWalletConnectedAndDisconnected": true
+    },
+    "realExtensionConnectionTested": false,
+    "realWalletSignatureTested": false
+  },
+  "warnings": [
+    "npm reported the deprecated eslint 9.39.5 dependency and an unknown http-proxy environment configuration.",
+    "Vite reported a 662.26 kB entry chunk above its 500 kB warning threshold.",
+    "Direct browser RPC access returned an unknown RPC error when loading the insufficient-coverage trial. The test relay returned live RPC responses at both viewport sizes."
+  ],
+  "limitations": [
+    "Responsive checks used Chromium viewport emulation. Physical mobile hardware, MetaMask and OKX extension connection, and real browser wallet signatures were outside this run.",
+    "The evaluated tickets and existing transactions are testnet fixtures.",
+    "The original V1 route evidence limitation is documented in evidence/README.md."
+  ]
+}

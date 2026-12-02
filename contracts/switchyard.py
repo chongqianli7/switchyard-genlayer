@@ -29,6 +29,8 @@ class Trial:
     trace: str
     status: str
     base_revision: u256
+    shadow_cases: str
+    shadow_trace: str
 
 
 class Switchyard(gl.Contract):
@@ -66,7 +68,7 @@ class Switchyard(gl.Contract):
         if "INCIDENT" not in labels or "SUPPORT" not in labels:
             raise gl.UserError("Cover both critical incidents and routine support")
         self.count = u256(self.count + 1)
-        self.trials[self.count] = Trial(owner, candidate, cases, "", "", "OPEN", self.active.get(owner, u256(0)))
+        self.trials[self.count] = Trial(owner, candidate, cases, "", "", "OPEN", self.active.get(owner, u256(0)), "", "")
 
     @gl.public.write
     def submit(self, trial_id: u256, playbook: str):
@@ -92,8 +94,60 @@ class Switchyard(gl.Contract):
             trace.append(queue)
             passed = passed and queue == expected
         trial.trace = json.dumps(trace)
-        trial.status = "PROMOTED" if passed else "REJECTED"
-        if passed:
+        if not passed:
+            trial.status = "REJECTED"
+            return
+        trial.status = "PROMOTED" if trial.base_revision == 0 else "SHADOW_REQUIRED"
+        if trial.base_revision == 0:
+            self.active[trial.owner] = trial_id
+
+    @gl.public.write
+    def freeze_shadow(self, trial_id: u256, tickets: str):
+        trial = self.trials[trial_id]
+        if trial.owner != gl.message.sender_address or trial.status != "SHADOW_REQUIRED":
+            raise gl.UserError("Only the desk owner can freeze a shadow batch after benchmark approval")
+        if self.active.get(trial.owner, u256(0)) != trial.base_revision:
+            raise gl.UserError("Active revision has changed; open a fresh trial")
+        if len(tickets) > 1100:
+            raise gl.UserError("Shadow input is too large")
+        items = json.loads(tickets)
+        if not isinstance(items, list) or not 2 <= len(items) <= 4:
+            raise gl.UserError("Supply two to four shadow tickets")
+        seen = {ticket.strip().lower() for ticket, _ in json.loads(trial.cases)}
+        cleaned = []
+        for ticket in items:
+            if not isinstance(ticket, str) or not 8 <= len(ticket.strip()) <= 250 or ticket.strip().lower() in seen:
+                raise gl.UserError("Shadow tickets must be distinct from each other and the benchmark")
+            cleaned.append(ticket.strip())
+            seen.add(ticket.strip().lower())
+        trial.shadow_cases = json.dumps(cleaned)
+        trial.status = "SHADOW_FROZEN"
+
+    @gl.public.write
+    def evaluate_shadow(self, trial_id: u256):
+        trial = self.trials[trial_id]
+        if trial.owner != gl.message.sender_address or trial.status != "SHADOW_FROZEN":
+            raise gl.UserError("Only the desk owner can evaluate a frozen shadow batch")
+        if self.active.get(trial.owner, u256(0)) != trial.base_revision:
+            raise gl.UserError("Active revision has changed; open a fresh trial")
+        baseline = self.trials[trial.base_revision].playbook
+        trace = []
+        incident_seen = False
+        blocked = False
+        for ticket in json.loads(trial.shadow_cases):
+            active_queue = classify(baseline, ticket)
+            candidate_queue = classify(trial.playbook, ticket)
+            incident_seen = incident_seen or active_queue == "INCIDENT"
+            downgrade = active_queue == "INCIDENT" and candidate_queue != "INCIDENT"
+            blocked = blocked or downgrade
+            trace.append([active_queue, candidate_queue, downgrade])
+        trial.shadow_trace = json.dumps(trace)
+        if not incident_seen:
+            trial.status = "SHADOW_INSUFFICIENT"
+        elif blocked:
+            trial.status = "SHADOW_BLOCKED"
+        else:
+            trial.status = "PROMOTED"
             self.active[trial.owner] = trial_id
 
     @gl.public.write
@@ -122,7 +176,8 @@ class Switchyard(gl.Contract):
         t = self.trials[trial_id]
         return {"owner": t.owner, "candidate": t.candidate, "cases": t.cases,
                 "playbook": t.playbook, "trace": t.trace, "status": t.status,
-                "base_revision": t.base_revision}
+                "base_revision": t.base_revision, "shadow_cases": t.shadow_cases,
+                "shadow_trace": t.shadow_trace}
 
     @gl.public.view
     def get_ticket(self, ticket_id: u256) -> str:

@@ -1,45 +1,115 @@
 {
-  "address": "0x3a44e9E866dE0811aeAb81a6CA2BDDEBfa08efAF",
+  "address": "0xBf1c899429903C188467Cd9Ac59053fE810e990f",
+  "featuredTrial": 2,
+  "featured": [
+    {
+      "id": 2,
+      "label": "Blocked downgrade"
+    },
+    {
+      "id": 3,
+      "label": "Corrected promotion"
+    },
+    {
+      "id": 4,
+      "label": "Insufficient coverage"
+    }
+  ],
   "trials": {
     "1": [
       [
         "Trial opened",
-        "0xc04ffa55c03b890f376e688e9f9e7be287a758098665e869dcdb52283e53c250"
+        "0x823b8d10b4bece9d98a4bd9707058407e02e42f8af935f2e8fcee1458ac3716c"
       ],
       [
         "Playbook submitted",
-        "0xd0303ded1c1d197dda4afbd33b38312968fe27073fa4e22ab578f15c197a6f70"
+        "0xab2ca0ae26cb0af5213dcebdc3570ca1dc6bf48b14219d685658b88a40fbdc2a"
       ],
       [
-        "Consensus evaluation",
-        "0x66f97eb787b9c41de2a534c52b5abcf33248471094716059f7bdc514a092aced"
+        "Benchmark finalized",
+        "0xec12785a9ef093f672391189a193a954f3dbc1169f9379b4b57a7cecdbb0488b"
       ]
     ],
     "2": [
       [
         "Trial opened",
-        "0xaffa88a34641edccd10f64bb7be8ce84559231a179fc189af13ad703f5e24d12"
+        "0x87e39c0062a7bf2df978248a1bf42a329691ff0e7ac7ae35f4daacadfd066e99"
       ],
       [
         "Playbook submitted",
-        "0xfb483cd1e8c020a47ebfa5e085866578076cf5ee8945191b20234f175c0bf6b5"
+        "0x4832ebc06b446c75909e0c437e243551d64f9026f250ea02d856363f8321670a"
       ],
       [
-        "Consensus evaluation",
-        "0x1a2c162675d0be9b0bb94fa01729d62cf702db76fba79ec0dc867239bad24b81"
+        "Benchmark finalized",
+        "0x369172ac99dd4bfd02641eda8390823d11cc66b230fae729dc070a7364bf39ec"
+      ],
+      [
+        "Unauthorized freeze rejected",
+        "0x6499ff5c08f176fbd02e3c74d426ad25340e41587b4b66faf5ae283d2a65127f"
+      ],
+      [
+        "Shadow batch frozen",
+        "0x4440f1c155dc4036375ce36c9f02712413b1610d9b5766129166f7708ce17053"
+      ],
+      [
+        "Shadow result finalized",
+        "0x5b09d8727dd970651d022afe4b4fbac982ead6f72242e83f93ed26baa6d690f9"
+      ]
+    ],
+    "3": [
+      [
+        "Trial opened",
+        "0x34b0826ca516506f025f42f61e2a27698fc5b0c81794459dc968b38ef35b7812"
+      ],
+      [
+        "Playbook submitted",
+        "0x760e2a1801cc6e8176a231f7fb60ee7dd0255e9c514cf361029ec658d4ce0f41"
+      ],
+      [
+        "Benchmark finalized",
+        "0xd4731df8038af3e44269a96f8ea604dddfbf3ad9f665f273978fe9e96a588dc2"
+      ],
+      [
+        "Shadow batch frozen",
+        "0xe0d7c5037632ba68ca414f3f647082009b24efc9b2c6a3bdcaf7ed2581635a52"
+      ],
+      [
+        "Shadow result finalized",
+        "0x0992f32061fdc4310d6d8f17f9beebf55020cd8812a4a08dbbcb41afd9454018"
+      ],
+      [
+        "Stale dispatch rejected",
+        "0x06a7a84fd24aef5eaaf7e50b2ce3ae72dbd596b763d5b66e2ee9b5645ed036f3"
+      ]
+    ],
+    "4": [
+      [
+        "Trial opened",
+        "0x7841c8536c93476a837594357c87a5e7403dabd5e305e04a22da1710226e4db7"
+      ],
+      [
+        "Playbook submitted",
+        "0x2c2de034b74e56c5df2a96d2a4d1c954bb3f9585cd083475d02c8f8aa8ffdbd0"
+      ],
+      [
+        "Benchmark finalized",
+        "0x9722f5b93db9bb21b44b014f9e57871cf2b2214bd032dadec9d34a5862d3c44b"
+      ],
+      [
+        "Shadow batch frozen",
+        "0x4e2ecf683a84b36933aa672b2b3b8db3fd536e5badaa373a51f9aafa4d6931bf"
+      ],
+      [
+        "Shadow result finalized",
+        "0x1bf85c24776af97126dc472b61761a3785bcafae3fb916d436e823b35044b3f7"
       ]
     ]
   },
   "tickets": {
-    "1": "0xa402e2f927784dd91566c43ede909f1cf59fe53c78ed5330f02907a9320fd3cc"
-  },
-  "ticketEvidence": {
-    "1": {
-      "status": "FINALIZED",
-      "transactionHash": "0xa402e2f927784dd91566c43ede909f1cf59fe53c78ed5330f02907a9320fd3cc",
-      "trialId": 3,
-      "revision": 3,
-      "queue": "INCIDENT"
-    }
+    "1": "0xb66e767423a5940dd48dd87d5a0f662f024ca7a395af9c288be5b1126d1dd0a8",
+    "2": "0xc82d1700de40e20f4e758e2e1ea8389f2da9044909f5f2e97859df715776933b",
+    "3": "0xde819cdc49690a9cce6c85da58762578d000085837326c3d2fee0b0852f53086",
+    "4": "0xe9e5a88ae50a1b8c28f7c3df21384221c3aa8bf66ccd0d0fcabd9b21e13c01ed",
+    "5": "0x41474de98dfe4cde411a66edbd7b3f12201b31dbeaba6440d958959049e8cfc5"
   }
 }

@@ -1,33 +1,31 @@
 # Switchyard
 
-Switchyard is a regression desk for public support-ticket routing agents. An operations owner freezes a small benchmark and invites a separate candidate wallet. The candidate signs a playbook. GenLayer validates the playbook by running the same classifier against every benchmark ticket independently on the leader and validators. Only a full match promotes the revision.
+Switchyard lets support operations teams test a candidate routing playbook against their active revision before switching it on. GenLayer validators independently classify synthetic support tickets. The contract records both routes and prevents a candidate from downgrading an incident during the shadow evaluation.
 
-[Open the dispatch desk](https://chongqianli7.github.io/switchyard-genlayer/) · [Inspect the contract on Studionet](https://explorer-studio.genlayer.com/address/0x3a44e9E866dE0811aeAb81a6CA2BDDEBfa08efAF)
+[Open the routing desk](https://chongqianli7.github.io/switchyard-genlayer/) · [Stable Studionet contract](https://explorer-studio.genlayer.com/address/0xBf1c899429903C188467Cd9Ac59053fE810e990f) · [Milestone evidence](evidence/SHADOW.md)
 
-## Workflow
+## From benchmark to dispatch
 
-1. Open a trial with an incident and a routine support example. Use synthetic tickets and keep private data off-chain.
-2. Switch to the invited wallet and submit the candidate playbook.
-3. Return to the owner wallet and evaluate the trial. Inspect the expected and observed queue on each row.
-4. Dispatch a new ticket using the current promoted revision. The contract binds the dispatch to that revision and stores the selected queue. A failed upgrade leaves the previous revision active.
+1. The desk owner freezes a benchmark and invites a separate candidate wallet. The candidate submits the playbook.
+2. GenLayer independently checks the expected queue for each benchmark ticket. The first revision can be promoted on the benchmark alone. Later revisions must also complete shadow evaluation.
+3. After the benchmark passes, the owner freezes two to four distinct synthetic tickets. Tickets from the benchmark cannot be reused verbatim. GenLayer runs the active and candidate playbooks on each ticket. Validators must agree on each normalized queue label.
+4. If the active revision recognizes no incident, the trial ends as `SHADOW_INSUFFICIENT`. If a candidate downgrades an active incident to `SUPPORT` or `REVIEW`, the trial ends as `SHADOW_BLOCKED`. Both outcomes keep the active revision. Otherwise the candidate is promoted. An intervening promotion makes a pending trial stale.
+5. Dispatch binds each finalized ticket to an explicit active revision. The workbench shows the original and candidate queues and links recorded examples to their receipts.
 
-The contract partitions active revisions by owner. Submissions and evaluations are single-use. A trial started on an older revision cannot overwrite a newer promotion. The allowed queues are incident, support, and manual review. Invalid model output goes to manual review, and model disagreement prevents updating state.
+Visitors can inspect the public ledger without connecting a wallet. Owners and candidates can connect through MetaMask or OKX Wallet on chain 61999 or use funded temporary test wallets. Submit synthetic tickets only. All inputs are public. A passing batch establishes behavior on the chosen examples. No commercial helpdesk integration is configured.
 
-## Run locally
+## Build and verify
 
-Use Node.js 24, then run `npm ci` and `npm run dev`. The app reads finalized state and sends transactions only to GenLayer Stable Studionet, chain 61999. Connect MetaMask or OKX Wallet, or create two session-only demo wallets and fund them using the Studio faucet.
+Use Node.js 24 and Python 3.12.
 
-`node scripts/verify.mjs` deploys a fresh contract. Do not run it against an existing deployment when preserving the current address and history. `node scripts/verify-dispatch.mjs` is a separate transaction-producing scenario and must not be rerun against the recorded evidence. `node scripts/verify-readback.mjs` is read-only: it checks existing trials, tickets, active revision, and preserved receipts without submitting transactions.
+```sh
+npm ci
+npm test
+npm run build
+npm run verify:readback
+GENVM_VERSION=v0.2.16 uvx --from genvm-linter==0.11.0 -- genvm-lint check contracts/switchyard.py
+```
 
-## Validation
+`npm run verify:readback` rechecks the v2 deployment source, finalized receipts, exact transaction calls, expected rejection reasons and finalized contract state without submitting transactions. `npm run verify:baseline` rechecks the preserved v1 records and uses the same local audit output path.
 
-- [Deployment bytes and source hash](evidence/source-match.json)
-- [Finalized receipts and state readbacks](evidence/studionet.json) and [browser checks](evidence/README.md)
-- [Earlier deployment and failed trial transaction](evidence/studionet-v1.json)
-- [Official GenVM lint and validation](evidence/genvm-lint.txt)
-
-Run `python -m unittest discover -s tests -v` to check duplicate data, replay handling, stale trials, malformed classifier responses, and simulated validator disagreement. The Python test doubles exercise state transitions locally.
-
-## Scope
-
-The benchmark establishes behavior on author-selected examples. Outcomes outside the benchmark depend on the validator models. This is a public testnet queue for synthetic examples. It does not send tickets to commercial helpdesk services.
+The reviewed milestone starts from [accepted baseline ade5c28](https://github.com/chongqianli7/switchyard-genlayer/commit/ade5c28cb3ccf286b54f0050783e5dc84db7d0df). [Original evidence](evidence/README.md), including its receipt limitation, remains available. To replay the v2 scenario intentionally, use `node scripts/shadow-demo.mjs <unused-evidence-path>`. That command funds disposable test wallets, deploys a fresh contract and sends testnet transactions.

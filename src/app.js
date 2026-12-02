@@ -34,7 +34,11 @@ function showTrial() {
   const fields = el('dl', '');
   const next = { OPEN: 'Candidate submits their playbook.', SUBMITTED: 'Desk owner starts independent consensus.',
     PROMOTED: 'Promoted revision. The desk can dispatch if this revision is still active.',
-    REJECTED: 'At least one expected route failed. The active revision is unchanged.' };
+    REJECTED: 'At least one benchmark expectation failed.',
+    SHADOW_REQUIRED: 'Benchmark passed. Freeze a fresh batch before comparing revisions.',
+    SHADOW_FROZEN: 'The desk owner can run the paired evaluation.',
+    SHADOW_BLOCKED: 'The candidate downgraded an incident. The existing revision stayed active.',
+    SHADOW_INSUFFICIENT: 'The active playbook found no incident in this batch. Open a fresh trial with better coverage.' };
   for (const [key, value] of Object.entries({ Owner: trial.owner, Candidate: trial.candidate,
     Status: trial.status, 'Base revision': String(trial.base_revision), 'Active revision': deskRevision ? '#' + deskRevision : 'None', 'Next step': next[trial.status] })) {
     fields.append(el('dt', key), el('dd', value));
@@ -59,6 +63,38 @@ function showTrial() {
     row.append(el('p', ticket), el('small', 'Expected ' + expected + ' / Observed ' + (trace[index] ?? 'pending')));
     target.append(row);
   });
+  if (trial.shadow_cases) {
+    target.append(el('h4', 'Shadow comparison'));
+    const compared = trial.shadow_trace ? JSON.parse(trial.shadow_trace) : [];
+    JSON.parse(trial.shadow_cases).forEach((ticket, index) => {
+      const row = el('div', '');
+      row.className = 'case';
+      row.append(el('p', ticket));
+      if (compared[index]) {
+        const [baseline, candidate, blocked] = compared[index];
+        const queues = el('div', '');
+        queues.className = 'shadow-queues';
+        queues.append(el('strong', `Revision #${trial.base_revision} · ${baseline}`),
+          el('strong', `Candidate #${trialId} · ${candidate}`));
+        row.append(queues);
+        if (blocked) row.append(el('small', 'Incident downgrade · promotion blocked'));
+      } else row.append(el('small', 'Waiting for consensus'));
+      target.append(row);
+    });
+  }
+  if (wallet && same(trial.owner, wallet.address) && BigInt(trial.base_revision) === deskRevision) {
+    if (trial.status === 'SHADOW_REQUIRED') {
+      const input = el('textarea', '');
+      input.setAttribute('aria-label', 'Shadow tickets, one per line');
+      input.placeholder = 'Enter two to four new synthetic tickets, one per line';
+      input.maxLength = 1010;
+      actions.append(input, button('Freeze shadow batch', () =>
+        transact('Freeze shadow batch', 'freeze_shadow', [trialId, JSON.stringify(input.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean))])));
+    }
+    if (trial.status === 'SHADOW_FROZEN') {
+      actions.append(button('Compare both revisions', () => transact('Evaluate shadow batch', 'evaluate_shadow', [trialId])));
+    }
+  }
   if (trial.status === 'OPEN' && wallet && same(trial.candidate, wallet.address)) {
     const input = el('textarea', '');
     input.placeholder = 'Describe how the agent should route tickets.';
@@ -67,13 +103,16 @@ function showTrial() {
     actions.append(input, button('Submit playbook', () => transact('Submit playbook', 'submit', [trialId, input.value])));
   }
   if (trial.status === 'SUBMITTED' && wallet && same(trial.owner, wallet.address)) {
-    actions.append(button('Run consensus trial', () => transact('Evaluate and potentially promote revision', 'evaluate', [trialId])));
+    actions.append(button('Run consensus trial', () => transact('Run benchmark consensus', 'evaluate', [trialId])));
   }
+}
+for (const item of deployment.featured ?? []) {
+  $('featured-trials').append(button(item.label, () => guarded(() => refresh(BigInt(item.id)))));
 }
 async function refresh(selected) {
   if (!address) { status('No verified deployment is configured.'); showTrial(); return; }
   const [trials, tickets] = (await read(address, 'totals')).map(BigInt);
-  trialId = selected === 0n ? trials : selected ?? (trialId || trials);
+  trialId = selected === 0n ? trials : selected ?? (trialId || (deployment.featuredTrial && trials >= BigInt(deployment.featuredTrial) ? BigInt(deployment.featuredTrial) : trials));
   trial = trialId ? await read(address, 'get_trial', [trialId]) : null;
   deskRevision = trial ? BigInt(await read(address, 'active_revision', [trial.owner])) : 0n;
   active = wallet ? (trial && same(wallet.address, trial.owner) ? deskRevision :

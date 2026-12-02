@@ -1,0 +1,9 @@
+
+✓ Lint passed (3 checks)
+✓ Validation passed
+  Contract: Switchyard
+  Methods: 10 (4 view, 6 write)
+
+SDK dependency: # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+Command: GENVM_VERSION=v0.2.16 uvx --from genvm-linter==0.11.0 -- genvm-lint check contracts/switchyard.py
+9322f5e8c801ea95397a6adb8037a26f805db6a19b794585410ee5fcd89f25ab  contracts/switchyard.py

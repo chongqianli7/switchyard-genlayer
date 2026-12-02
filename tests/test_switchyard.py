@@ -55,6 +55,65 @@ class Tests(unittest.TestCase):
         self.user("operator")
         return trial_id
 
+    def benchmark(self, trial):
+        answers = iter(["INCIDENT", "SUPPORT"])
+        sdk.gl.nondet.exec_prompt = lambda _: next(answers)
+        self.desk.evaluate(trial)
+
+    def test_shadow_gate_keeps_dispatch_on_old_revision_until_pass(self):
+        self.benchmark(self.submit_trial())
+        shadow = json.dumps(["Payment requests fail everywhere", "Please update my billing address"])
+        for expected, results in [
+            ("SHADOW_BLOCKED", ["INCIDENT", "SUPPORT", "SUPPORT", "SUPPORT"]),
+            ("SHADOW_INSUFFICIENT", ["SUPPORT", "SUPPORT", "SUPPORT", "SUPPORT"]),
+            ("PROMOTED", ["INCIDENT", "INCIDENT", "SUPPORT", "REVIEW"]),
+        ]:
+            trial = self.submit_trial()
+            self.benchmark(trial)
+            self.assertEqual(self.desk.active_revision("operator"), 1)
+            self.assertEqual(self.desk.get_trial(trial)["status"], "SHADOW_REQUIRED")
+            self.user("builder")
+            with self.assertRaisesRegex(ValueError, "Only the desk owner"):
+                self.desk.freeze_shadow(trial, shadow)
+            self.user("operator")
+            with self.assertRaisesRegex(ValueError, "distinct"):
+                self.desk.freeze_shadow(trial, json.dumps(["Everyone lost access", "Please update my billing address"]))
+            self.desk.freeze_shadow(trial, shadow)
+            with self.assertRaises(ValueError):
+                self.desk.freeze_shadow(trial, shadow)
+            answers = iter(results)
+            sdk.gl.nondet.exec_prompt = lambda _: next(answers)
+            self.desk.evaluate_shadow(trial)
+            self.assertEqual(self.desk.get_trial(trial)["status"], expected)
+            self.assertEqual(self.desk.active_revision("operator"), trial if expected == "PROMOTED" else 1)
+            with self.assertRaises(ValueError):
+                self.desk.evaluate_shadow(trial)
+        with self.assertRaisesRegex(ValueError, "Refresh"):
+            self.desk.route(1, "Everyone lost access")
+
+    def test_shadow_disagreement_leaves_frozen_batch_and_stale_batch_cannot_promote(self):
+        self.benchmark(self.submit_trial())
+        older = self.submit_trial()
+        newer = self.submit_trial()
+        shadow = json.dumps(["Payment requests fail everywhere", "Please update my billing address"])
+        for trial in (older, newer):
+            self.benchmark(trial)
+            self.desk.freeze_shadow(trial, shadow)
+        def disagree(_):
+            raise RuntimeError("Simulated model disagreement")
+        sdk.gl.eq_principle.strict_eq = disagree
+        with self.assertRaises(RuntimeError):
+            self.desk.evaluate_shadow(older)
+        self.assertEqual(self.desk.get_trial(older)["status"], "SHADOW_FROZEN")
+        self.assertEqual(self.desk.get_trial(older)["shadow_trace"], "")
+        sdk.gl.eq_principle.strict_eq = lambda run: run()
+        answers = iter(["INCIDENT", "INCIDENT", "SUPPORT", "SUPPORT"])
+        sdk.gl.nondet.exec_prompt = lambda _: next(answers)
+        self.desk.evaluate_shadow(newer)
+        with self.assertRaisesRegex(ValueError, "Active revision has changed"):
+            self.desk.evaluate_shadow(older)
+        self.assertEqual(self.desk.active_revision("operator"), newer)
+
     def test_missing_and_duplicate_cases(self):
         for cases in ["[]", '[["Everyone lost access","INCIDENT"],["Everyone lost access","SUPPORT"]]']:
             with self.assertRaises(ValueError):
